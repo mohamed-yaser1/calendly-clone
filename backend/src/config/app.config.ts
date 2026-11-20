@@ -1,4 +1,6 @@
+import "dotenv/config";
 import { getEnv } from "../utils/getEnv.js";
+
 
 const appConfig = () => ({
     PORT: getEnv("PORT", "8000"),

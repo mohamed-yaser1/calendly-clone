@@ -1,10 +1,12 @@
 import "dotenv/config";
+import 'reflect-metadata';
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import cors from "cors";
 import { config } from "./config/app.config.js";
 import { HttpStatus } from "./config/http.config.js";
 import { errorHandler } from "./middleware/erorHandler.middleware.js";
+import { initializeDatabase } from "./database/database.js";
 
 const app = express();
 
@@ -26,5 +28,6 @@ app.get("/",(req:Request,res:Response,next:NextFunction) => {
 app.use(errorHandler)
 
 app.listen(config.PORT, async () => {
+    await initializeDatabase()
   console.log(`listining on port ${config.PORT}`);
 });
